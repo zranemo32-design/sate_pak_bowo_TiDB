@@ -249,7 +249,7 @@ if halaman == "Home":
         st.button("Buka Perencanaan →", key="home_planning", width="stretch", on_click=buka_halaman, args=("Perencanaan",))
     with kolom4:
         st.markdown('<div class="menu-card"><h3>04 &nbsp; Dashboard Analitik</h3><p>Akses visualisasi penjualan dan analisis usaha melalui dashboard Power BI.</p></div>', unsafe_allow_html=True)
-        powerbi_url = "https://app.powerbi.com/groups/me/reports/5a320a82-bd7c-4275-b852-3beaece35245/8e4aeb4c9a8b443646a3?experience=power-bi"
+        powerbi_url = "https://app.powerbi.com/groups/me/reports/6b36b37c-b4f6-432f-85c4-f0274e34de0c/b70fb96d80e269db5a0d?experience=power-bi"
         st.link_button("Buka Dashboard Power BI →", powerbi_url, width="stretch")
     st.divider()
     st.caption("Sistem Informasi Operasional dan Persediaan UMKM Sate Pak Bowo")
