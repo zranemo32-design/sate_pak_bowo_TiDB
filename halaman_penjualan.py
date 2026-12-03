@@ -57,19 +57,6 @@ def tampilkan_halaman_penjualan():
     st.title("Input Penjualan")
     st.write("Masukkan transaksi penjualan sate.")
 
-    # --------------------------------------------------------
-    # DIAGNOSTIK KONEKSI DATABASE
-    # --------------------------------------------------------
-
-    with st.expander("Informasi Koneksi Database", expanded=True):
-
-        try:
-            host_konfigurasi = database._baca_konfigurasi("host")
-            port_konfigurasi = database._baca_konfigurasi("port", 4000)
-
-            st.write("Host konfigurasi:", host_konfigurasi)
-            st.write("Port konfigurasi:", port_konfigurasi)
-
             conn_test = get_connection()
             cursor_test = conn_test.cursor()
 
