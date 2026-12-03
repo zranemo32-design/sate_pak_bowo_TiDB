@@ -57,58 +57,7 @@ def tampilkan_halaman_penjualan():
     st.title("Input Penjualan")
     st.write("Masukkan transaksi penjualan sate.")
 
-    # --------------------------------------------------------
-    # DIAGNOSTIK KONEKSI DATABASE
-    # --------------------------------------------------------
-
-    with st.expander("Informasi Koneksi Database", expanded=True):
-
-        try:
-            host_konfigurasi = database._baca_konfigurasi("host")
-            port_konfigurasi = database._baca_konfigurasi("port", 4000)
-
-            st.write("Host konfigurasi:", host_konfigurasi)
-            st.write("Port konfigurasi:", port_konfigurasi)
-
-            conn_test = get_connection()
-            cursor_test = conn_test.cursor()
-
-            cursor_test.execute("""
-                SELECT DATABASE(), @@hostname, @@port
-            """)
-
-            hasil = cursor_test.fetchone()
-
-            st.write("Database aktual:", hasil[0])
-            st.write("Hostname aktual:", hasil[1])
-            st.write("Port aktual:", hasil[2])
-
-            cursor_test.close()
-            conn_test.close()
-
-            if (
-                host_konfigurasi
-                != "gateway01.ap-southeast-1.prod.aws.tidbcloud.com"
-            ):
-                st.error(
-                    "Koneksi belum mengarah ke TiDB Cloud. "
-                    "Periksa konfigurasi secrets.toml."
-                )
-                return
-
-            if str(port_konfigurasi) != "4000":
-                st.error(
-                    "Port koneksi bukan 4000. "
-                    "Periksa konfigurasi secrets.toml."
-                )
-                return
-
-            st.success("Konfigurasi koneksi mengarah ke TiDB Cloud.")
-
-        except Exception as e:
-            st.error(f"Gagal memeriksa koneksi database: {e}")
-            return
-
+ 
     # --------------------------------------------------------
     # NOTIFIKASI TRANSAKSI BERHASIL
     # --------------------------------------------------------
