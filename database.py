@@ -17,19 +17,25 @@ def _baca_konfigurasi(nama, bawaan=None):
 
 def get_connection():
     password = _baca_konfigurasi("password")
+    ca_path = _baca_konfigurasi("ssl_ca")
 
     if password is None:
         raise RuntimeError("BELUM_DISIAPKAN")
 
+    if not ca_path or not os.path.isfile(ca_path):
+        raise RuntimeError("SERTIFIKAT_CA_TIDAK_DITEMUKAN")
+
     return mysql.connector.connect(
-        host=_baca_konfigurasi("host", "localhost"),
-        port=int(_baca_konfigurasi("port", 3306)),
-        user=_baca_konfigurasi("user", "root"),
+        host=_baca_konfigurasi("host"),
+        port=int(_baca_konfigurasi("port", 4000)),
+        user=_baca_konfigurasi("user"),
         password=password,
         database=_baca_konfigurasi(
             "database", "umkm_sate_pak_bowo"
         ),
-        connection_timeout=5,
+        ssl_ca=ca_path,
+        ssl_verify_cert=True,
+        connection_timeout=15,
     )
 
 
@@ -42,22 +48,28 @@ def pesan_ramah(error):
             "Periksa konfigurasi password MySQL pada aplikasi."
         )
 
+    if str(error) == "SERTIFIKAT_CA_TIDAK_DITEMUKAN":
+        return (
+            "Sertifikat keamanan tidak ditemukan",
+            "Periksa lokasi file sertifikat CA TiDB Cloud."
+        )
+
     if kode == 2003:
         return (
-            "Database (MySQL) belum menyala",
-            "Nyalakan layanan MySQL, kemudian muat ulang halaman."
+            "Database tidak dapat dijangkau",
+            "Periksa host, port, dan koneksi internet."
         )
 
     if kode == 1045:
         return (
-            "Password MySQL tidak cocok",
-            "Periksa kembali username dan password MySQL."
+            "Autentikasi database gagal",
+            "Periksa kembali username dan password."
         )
 
     if kode == 1049:
         return (
-            "Database belum dibuat",
-            "Pastikan database umkm_sate_pak_bowo sudah tersedia."
+            "Database belum ditemukan",
+            "Pastikan database umkm_sate_pak_bowo tersedia."
         )
 
     return (
